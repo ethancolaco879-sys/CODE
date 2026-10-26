@@ -82,3 +82,4 @@ flight.querySelector(".add-to-basket-btn");
                     
                  }
 
+console.log(matchingFlights)

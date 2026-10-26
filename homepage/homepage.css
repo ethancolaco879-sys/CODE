@@ -91,3 +91,11 @@ nav a:hover {
     color: grey;
     font-size: 2rem;
 }
+
+.showcase-star-container {
+    display: flex;
+}
+
+.snapshotReview {
+    font-weight: 600;
+}

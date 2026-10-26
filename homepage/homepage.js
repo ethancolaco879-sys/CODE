@@ -357,11 +357,29 @@ console.log("Review Saved")
 }
 
 onSnapshot(collection(db, "reviews"),(snapshots) => {
+        showcaseReview.innerHTML = "";
     snapshots.docs.slice(0,3).forEach((snapshot) => {
         let p = document.createElement("p")
         p.classList.add("review");
-p.innerHTML = `<p>${snapshot.data().review}</p>`;
-showcaseReview.replaceChildren(p);
+        let selectedStarsAmt = snapshot.data().stars;
+
+p.innerHTML = `
+<div class="showcase-star-container">
+            <p class="showcaseStar"><i class="fa-solid fa-star"></i></p>
+            <p class="showcaseStar"><i class="fa-solid fa-star"></i></p>
+            <p class="showcaseStar"><i class="fa-solid fa-star"></i></p>
+            <p class="showcaseStar"><i class="fa-solid fa-star"></i></p>
+            <p class="showcaseStar"><i class="fa-solid fa-star"></i></p>
+            </div>
+<p class="snapshotReview">${snapshot.data().review}</p>
+`;
+        let showcaseStar = p.querySelectorAll(".showcaseStar")
+        showcaseStar.forEach((star, index) => {
+            star.style.color = index < selectedStarsAmt ? "gold": "grey";
+        })
+
+        
+showcaseReview.appendChild(p);
     })
 });
 
@@ -370,8 +388,8 @@ showcaseReview.replaceChildren(p);
         let clicked = false;
 
 
-stars.forEach((star, index) => {
-        star.addEventListener("click", function() {
+stars.forEach((reviewStar, index) => {
+        reviewStar.addEventListener("click", function() {
             clicked = true;
             stars.forEach((innerStar, innerIndex) => {
                 innerStar.style.color = innerIndex <= index ? "gold": "grey";
@@ -381,7 +399,7 @@ stars.forEach((star, index) => {
         })
 
 
-        star.addEventListener("mouseover", function() {
+        reviewStar.addEventListener("mouseover", function() {
         stars.forEach((innerStar, innerIndex) => {
             if(!clicked){
             innerStar.style.color = innerIndex <= index ? "#FFE97F": "grey";
@@ -390,7 +408,7 @@ stars.forEach((star, index) => {
         })
     })
 
-    star.addEventListener("mouseout", function() {
+    reviewStar.addEventListener("mouseout", function() {
         if(!clicked){
                  for(let i = index; i >= 0; i--) {
             stars[i].style.color = "grey";
