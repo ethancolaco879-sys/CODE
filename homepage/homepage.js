@@ -87,7 +87,16 @@ let selectedToDestIndex= -1;
 
 let matchingFlights = null;
 
-let toDestinationContainer = null
+let toDestinationContainer = null;
+
+const today = new Date();
+const year = today.getFullYear();
+let month = String(today.getMonth());
+month = month.padStart("2", 0);
+let day = String(today.getDate());
+day.padStart("2", 0);
+
+
 
 function debounce(airportFilteringCode, delay = 150) {
     let timer;
@@ -299,6 +308,12 @@ departDateSpare.setDate(departDateSpare.getDate() + nights);
 
 let formatted = departDateSpare.toLocaleDateString("sv-SE")
 
+formatted.min = `${year}-${month}-${day}`
+
+if(formatted.min !== `${year}-${month}-${day}`) {
+    alert("Please select a valid date");
+    return;
+}
 
     userDepartureDate = document.querySelector(".booking-flights__input--from-date").value;
     const selectedFrom = fromDestination.value;
@@ -420,4 +435,7 @@ stars.forEach((reviewStar, index) => {
 
 
 })
+
+
+
 
