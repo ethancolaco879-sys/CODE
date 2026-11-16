@@ -89,12 +89,11 @@ let matchingFlights = null;
 
 let toDestinationContainer = null;
 
-const today = new Date();
-const year = today.getFullYear();
-let month = String(today.getMonth());
-month = month.padStart("2", 0);
-let day = String(today.getDate());
-day.padStart("2", 0);
+
+    const departInput =
+document.querySelector(".booking-flights__input--from-date");
+
+
 
 
 
@@ -308,10 +307,12 @@ departDateSpare.setDate(departDateSpare.getDate() + nights);
 
 let formatted = departDateSpare.toLocaleDateString("sv-SE")
 
-formatted.min = `${year}-${month}-${day}`
+let today = new Date().toLocaleDateString("sv-SE");
 
-if(formatted.min !== `${year}-${month}-${day}`) {
-    alert("Please select a valid date");
+
+
+if(!departDate || departDate < today) {
+    alert("Select a valid date");
     return;
 }
 
