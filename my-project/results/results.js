@@ -18,6 +18,13 @@ basketLink.addEventListener("click", function() {
     window.location.href = "/basket/basket.html";
 })
 
+                                    function getAirportCode(airport) {
+                                        let code = airport.match(/\(([A-Z]{3})\)/)
+                                       return code ?  code[1] : null;
+                                                                       }
+                                    
+                            
+
 for(let matchingFlight of matchingFlights) {
     let from = matchingFlight.from;
     let to = matchingFlight.to;
@@ -35,6 +42,7 @@ for(let matchingFlight of matchingFlights) {
                  <p>Departing at ${departureTime} on ${departureDate} <i class="fa-solid fa-calendar"></i></p>
                  <p>Returning On ${returnDate} <i class="fa-solid fa-calendar"></i></p>
                  <button class="add-to-basket-btn">Add to basket <i class="fa-solid fa-plus"></i></button>
+                 <button class="select-flight-btn">Select Flight</button>
                  `
                  results.appendChild(flight);
                  flight.classList.add("detailsHolder");
@@ -49,7 +57,7 @@ flight.querySelector(".add-to-basket-btn");
                                         let user = auth.currentUser;
                                         
                                     if(!user) {
-                                                                                                            localStorage.setItem("clickedFlight", JSON.stringify(matchingFlight));
+                                    localStorage.setItem("clickedFlight", JSON.stringify(matchingFlight));
                         
                             basket.push(matchingFlight);
                             console.log(basket)
@@ -64,12 +72,17 @@ flight.querySelector(".add-to-basket-btn");
                                         console.log("signed in") //For testing purposes only; remove before launch 
                                     }
 
-                            
                                      })   
 
                         
         
-                    
+                    let selectFlightBtn = flight.querySelector(".select-flight-btn");
+                    selectFlightBtn.addEventListener("click", function() {
+                                let finalCode = getAirportCode(matchingFlight.to);
+                                localStorage.setItem("airportCode", finalCode);
+                                window.location.href = "/hotels/hotels.html";
+
+                    })
                    } 
 
 
