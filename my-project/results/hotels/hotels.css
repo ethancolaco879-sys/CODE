@@ -1,1 +1,16 @@
 @import "tailwindcss";
+
+.hotel {
+    border: 1px solid lightgray
+}
+
+.hotels-container {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.hotel {
+    font-size: 1.5rem;
+    font-weight: 500;
+}

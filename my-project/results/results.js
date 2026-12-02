@@ -80,7 +80,7 @@ flight.querySelector(".add-to-basket-btn");
                     selectFlightBtn.addEventListener("click", function() {
                                 let finalCode = getAirportCode(matchingFlight.to);
                                 localStorage.setItem("airportCode", finalCode);
-                                window.location.href = "/hotels/hotels.html";
+                                window.location.href = "./hotels/hotels.html";
 
                     })
                    } 
