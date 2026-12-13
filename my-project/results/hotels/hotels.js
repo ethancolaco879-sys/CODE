@@ -20,6 +20,8 @@ for(let hotel of matchingHotels) {
     image.src = hotel.image;
     let imageContainer = document.createElement("div");
     imageContainer.appendChild(image)
+    image.classList.add("hotel-image")
+    imageContainer.classList.add("hotel-image-container");
         div.classList.add("hotel")
     div.appendChild(imageContainer)
 
@@ -27,12 +29,15 @@ for(let hotel of matchingHotels) {
     let hotelName = document.createElement("p");
     let name = hotel.name;
     hotelName.textContent = name;
+    hotelName.classList.add("hotel-name")
 
     //features code
     const showFeaturesBtn = document.createElement("p")
     showFeaturesBtn.innerHTML = `Features <i class="fa-solid fa-angle-down"></i>`
     const invisibleBox = document.createElement("div");
     invisibleBox.classList.add("features-hider")
+    showFeaturesBtn.classList.add("show-features-btn")
+
     showFeaturesBtn.addEventListener("click", function() {
         invisibleBox.classList.toggle("open")
         const fontawesomearrow = 
@@ -41,11 +46,13 @@ for(let hotel of matchingHotels) {
  })
     const features = document.createElement("ul");
     let amenities = hotel.amenities;
+    features.classList.add("hotel-features")
     amenities.forEach((feature) => {
         let li = document.createElement("li");
         li.textContent = feature;
         features.appendChild(li);
             li.classList.add("hotel-features")
+                
     })
     invisibleBox.appendChild(features)
 
@@ -54,11 +61,11 @@ for(let hotel of matchingHotels) {
     let stars = hotel.stars;
     let starsContainer = document.createElement("div");
     starsContainer.innerHTML = `
-    <i class="fa-regular fa-star"></i>
-    <i class="fa-regular fa-star"></i>
-    <i class="fa-regular fa-star"></i>
-    <i class="fa-regular fa-star"></i>
-    <i class="fa-regular fa-star"></i>
+    <i class="fa-regular fa-star star-rating"></i>
+    <i class="fa-regular fa-star  star-rating"></i>
+    <i class="fa-regular fa-star star-rating"></i>
+    <i class="fa-regular fa-star star-rating"></i>
+    <i class="fa-regular fa-star star-rating"></i>
 
     `
     let starElements = starsContainer.querySelectorAll(".fa-star");
@@ -69,11 +76,25 @@ for(let hotel of matchingHotels) {
         star.style.color = index < stars ? "gold": "grey";
     })
 
+    //board basis (meals)
+
+    const board = hotel.boardBasis;
+    const boardElement = document.createElement("p");
+    boardElement.classList.add("board-basis");
+    boardElement.textContent = board;
+
+
     //Price
     const hotelPrice = hotel.pricePerNight;
     let pricePerNightElement = document.createElement("p");
     pricePerNightElement.innerHTML = `£${hotelPrice}`;
+    pricePerNightElement.classList.add("hotel-price")
 
-    div.append(hotelName, starsContainer, showFeaturesBtn, invisibleBox, pricePerNightElement)
+    //Button
+    const selectHotelBtn = document.createElement("button");
+    selectHotelBtn.classList.add("select-hotel-btn");
+    selectHotelBtn.textContent = "Select Hotel"
+
+    div.append(hotelName, starsContainer, showFeaturesBtn, invisibleBox, boardElement, selectHotelBtn, pricePerNightElement)
 
 }

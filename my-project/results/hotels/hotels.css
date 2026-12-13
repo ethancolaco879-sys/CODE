@@ -1,8 +1,5 @@
 @import "tailwindcss";
 
-.hotel {
-    border: 1px solid lightgray
-}
 
 .hotels-container {
     display: flex;
@@ -11,12 +8,33 @@
 }
 
 .hotel {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    border: 1px solid lightgray;
+    max-width: 100%;
+}
+
+.hotel-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hotel-image-container {
+    width: 100%;
+}
+
+.hotel-name {
     font-size: 1.5rem;
     font-weight: 500;
 }
 
+
+
 .hotel-features {
     font-size: 16px;
+    font-weight: 700;
 }
 
 .features-hider {
@@ -37,4 +55,43 @@
 
 .fa-angle-down.rotate {
     transform: rotate(180deg);
+}
+
+.star-rating {
+    font-size: 18px;
+}
+
+.show-features-btn {
+    font-size: 18px;
+}
+
+.hotel-features {
+    font-weight: normal;
+}
+
+.hotel-price {
+    align-self: flex-end;
+    font-weight: bold;
+    display: inline;
+    font-size: 17px;
+    margin-right: 3px;
+}
+
+.board-basis {
+    font-weight: 600;
+    font-size: 17px;
+}
+
+.select-hotel-btn {
+    background-color: green;
+    border-radius: 10px;
+    color: white;
+    align-self: center;
+    padding: 0.3rem;
+    width: 75%;
+    transition: transform 0.3s ease;
+}
+
+.select-hotel-btn:hover {
+    transform: scale(103%);
 }
