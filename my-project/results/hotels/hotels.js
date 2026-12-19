@@ -7,7 +7,44 @@ document.querySelector(".hotels-container");
 
 import {hotels} from '../../largefiles/searcharrays.js';
 
+const minPriceFilter =
+document.querySelector(".min-price");
+
+const maxPriceFilter =
+document.querySelector(".max-price");
+
+const priceRange =
+document.querySelector(".price-range");
+
+
+
+
+minPriceFilter.addEventListener("input", function() {
+    if(Number(minPriceFilter.value) >= Number(maxPriceFilter.value)) {
+        minPriceFilter.value = maxPriceFilter.value - 1
+    }
+    priceUpdate()
+    showMatchingHotels()
+
+})
+
+maxPriceFilter.addEventListener("input", function() {
+    if(Number(maxPriceFilter.value) <= Number(minPriceFilter.value)) {
+        maxPriceFilter.valueAsNumber = minPriceFilter.valueAsNumber + 1
+    }
+    priceUpdate()
+    showMatchingHotels()
+})    
+
+function priceUpdate() {
+    priceRange.textContent = `£${minPriceFilter.value}-£${maxPriceFilter.value}`
+}
+
 let matchingHotels = hotels.filter(hotel => hotel.destinationCode === airportCode);
+    showMatchingHotels()
+
+function showMatchingHotels() {
+    hotelContainer.innerHTML = "";
 
 for(let hotel of matchingHotels) {
     let div = document.createElement("div");
@@ -96,5 +133,7 @@ for(let hotel of matchingHotels) {
     selectHotelBtn.textContent = "Select Hotel"
 
     div.append(hotelName, starsContainer, showFeaturesBtn, invisibleBox, boardElement, selectHotelBtn, pricePerNightElement)
+    div.style.display = hotelPrice > maxPriceFilter.valueAsNumber || hotelPrice < minPriceFilter.valueAsNumber ? "none": "flex";
 
+}
 }

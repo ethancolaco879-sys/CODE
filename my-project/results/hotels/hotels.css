@@ -95,3 +95,38 @@
 .select-hotel-btn:hover {
     transform: scale(103%);
 }
+
+.max-price {
+    position: absolute;
+    top: 2rem;
+    left: 0;
+    pointer-events: none;
+    background-color:transparent;
+    appearance: none;
+}
+
+.min-price {
+    position: absolute;
+    top: 2rem;
+    left:0;
+    pointer-events: none;
+    appearance: none;
+    background-color: transparent;
+}
+
+.max-price::-webkit-slider-thumb,
+.min-price::-webkit-slider-thumb {
+    pointer-events: auto;
+    appearance: none;
+    background: blue;
+    width: 16px;
+     height: 16px;
+     border-radius: 50%;
+     cursor: pointer;
+}
+
+.price-range-filter-container {
+    background-color: grey;
+    height: 3px;
+    position: relative
+}

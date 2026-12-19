@@ -9,13 +9,19 @@
   <link href="hotels.css" rel="stylesheet">
 </head>
 <body>
-  <div class="fixed top-5 left-0 w-[25dvw] min-h-[20rem] bg-gray-300"></div>
+  <div class="filter fixed top-5 left-0 w-[25dvw] min-h-[20rem] bg-gray-300">
+    <label class="price-range"></label>
+    <div class="price-range-filter-container">
+    <input class="max-price" placeholder="Price Range" type="range" min="0" max="1000" value="1000">
+    <input class="min-price" placeholder="Price Range" type="range" min="0" max="1000" value="0">
+  </div>
+</div>
+    
   <h1 class="text-3xl font-bold underline text-center">
    Hotels
   </h1>
   <div class="position flex w-[100dvw] lg:justify-center">
   <div class="hotels-container lg:max-w-[50dvw] max-md:max-w-[75dvw] max-md:ml-auto"></div>
-  </div>
   <script src="hotels.js" type="module"></script>
 </body>
 </html>
