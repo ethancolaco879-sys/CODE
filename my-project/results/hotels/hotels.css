@@ -96,9 +96,14 @@
     transform: scale(103%);
 }
 
+.filter {
+    background-color: #f8fafc;
+}
+
 .max-price {
     position: absolute;
-    top: 2rem;
+    transform: translateY(-50%);
+
     left: 0;
     pointer-events: none;
     background-color:transparent;
@@ -107,8 +112,8 @@
 
 .min-price {
     position: absolute;
-    top: 2rem;
-    left:0;
+    left: 0;
+    transform: translateY(-50%);
     pointer-events: none;
     appearance: none;
     background-color: transparent;
@@ -118,7 +123,10 @@
 .min-price::-webkit-slider-thumb {
     pointer-events: auto;
     appearance: none;
-    background: blue;
+    background: #0284c7;
+    box-sizing: border-box;
+    border: 2px solid white;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
     width: 16px;
      height: 16px;
      border-radius: 50%;
@@ -126,7 +134,8 @@
 }
 
 .price-range-filter-container {
-    background-color: grey;
+    background-color: #cbd5e1;
     height: 3px;
-    position: relative
+    position: relative;
+    margin-top: 2rem;
 }
