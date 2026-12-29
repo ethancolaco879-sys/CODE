@@ -20,6 +20,46 @@ const filterStars = starsContainer.querySelectorAll(".filter-star");
 
 let selectedStar = null;
 
+let matchingHotels = hotels.filter(
+  (hotel) => hotel.destinationCode === airportCode,
+);
+
+const allAmenities = matchingHotels.flatMap((allHotels) => allHotels.amenities);
+
+const uniqueAmenities = [...new Set(allAmenities)];
+function createLabel(amenity) {
+  const label = document.createElement("label");
+  label.htmlFor = amenity;
+  label.textContent = amenity;
+  return label;
+}
+
+function filter(checkbox) {
+  if(checkbox.checked) {
+    
+  }
+}
+
+for (let amenity of uniqueAmenities) {
+  const container = document.querySelector(".features-filter__checkboxes");
+
+  const checkboxContainer = document.createElement("div");
+
+   const label = createLabel(amenity);
+  
+  const checkbox = document.createElement("input");
+  checkbox.type = "checkbox";
+  checkbox.id = amenity;
+  checkboxContainer.append()
+  checkboxContainer.append(label, checkbox);
+  container.append(checkboxContainer);
+  filter(checkbox)
+}
+
+//amenities functions
+
+
+
 filterStars.forEach((outerStar, outerIndex) => {
   //click styles
   outerStar.addEventListener("click", function () {
@@ -56,7 +96,7 @@ filterStars.forEach((outerStar, outerIndex) => {
 });
 
 function greyStars() {
-  filterStars.forEach((innerStar, innerIndex) => {
+  filterStars.forEach((innerStar) => {
     innerStar.style.color = "grey";
   });
 }
@@ -86,9 +126,7 @@ function priceUpdate() {
   priceRangeTrack.style.background = `linear-gradient(to right, #cbd5e1 ${minBlue}%, #0284c7 ${minBlue}% ${maxBlue}%, #cbd5e1 ${maxBlue}%)`;
 }
 
-let matchingHotels = hotels.filter(
-  (hotel) => hotel.destinationCode === airportCode,
-);
+
 showMatchingHotels();
 
 function showMatchingHotels() {
